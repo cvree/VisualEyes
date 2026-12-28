@@ -1,0 +1,8 @@
+__pycache__/
+*.png
+tools/mesh/sources/
+tools/mesh/z/
+tools/mesh/zr/
+tools/mesh/orgf/
+*.pkl
+.DS_Store

@@ -1,0 +1,14 @@
+import fs from 'fs';
+const {MeshoptDecoder:D}=await import(process.argv[2]);await D.ready;
+const R='sources/authorod_svitylo-3d-anatomy-data/package/releases/1.2.0/',M=JSON.parse(fs.readFileSync(R+'manifest.json'));
+const P=[],I=[],out={};let vo=0,io=0;const Q=process.argv[3]||'standard';
+const T={5120:Int8Array,5121:Uint8Array,5122:Int16Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array},N={SCALAR:1,VEC2:2,VEC3:3,VEC4:4};let first=1;
+for(const c of M.chunks){if(/^(regions|insertions)/.test(c.system)&&!process.argv[4])continue;const b=fs.readFileSync(R+c.files[Q].path);const jl=b.readUInt32LE(12),g=JSON.parse(b.subarray(20,20+jl)),bin=b.subarray(20+jl+8);
+ if(first){first=0;console.log(JSON.stringify({nodes:g.nodes,meshes:g.meshes,acc:g.accessors,bv:g.bufferViews,bufs:g.buffers,ext:g.extensionsUsed}).slice(0,1800))}
+ const bv=g.bufferViews.map(v=>{const x=v.extensions?.EXT_meshopt_compression;if(!x)return{b:new Uint8Array(bin.buffer.slice(bin.byteOffset+(v.byteOffset||0),bin.byteOffset+(v.byteOffset||0)+v.byteLength)),s:v.byteStride};const o=new Uint8Array(x.count*x.byteStride);D.decodeGltfBuffer(o,x.count,x.byteStride,bin.subarray(x.byteOffset||0,(x.byteOffset||0)+x.byteLength),x.mode,x.filter);return{b:o,s:x.byteStride}});
+ const acc=i=>{const a=g.accessors[i],v=bv[a.bufferView],C=T[a.componentType],n=N[a.type],s=v.s||n*C.BYTES_PER_ELEMENT,o=new Float64Array(a.count*n),dv=new C(v.b.buffer,0,Math.floor(v.b.length/C.BYTES_PER_ELEMENT)),k=s/C.BYTES_PER_ELEMENT,of=(a.byteOffset||0)/C.BYTES_PER_ELEMENT;for(let q=0;q<a.count;q++)for(let j=0;j<n;j++)o[q*n+j]=dv[of+q*k+j];const mx={5120:127,5121:255,5122:32767,5123:65535}[a.componentType];if(a.normalized)for(let q=0;q<o.length;q++)o[q]/=mx;return{o,n,c:a.count}};
+ for(const nd of g.nodes){if(nd.mesh==null)continue;const sc=nd.scale||[1,1,1],tr=nd.translation||[0,0,0];if(nd.rotation||nd.matrix)console.log('rot!',c.id);for(const pr of g.meshes[nd.mesh].primitives){const p=acc(pr.attributes.POSITION),idA=acc(pr.attributes._ID),ix=acc(pr.indices).o;
+  const by=new Map();for(let t=0;t<ix.length;t+=3){const id=idA.o[ix[t]*idA.n];(by.get(id)||by.set(id,[]).get(id)).push(ix[t],ix[t+1],ix[t+2])}
+  for(const[id,ii]of by){const mp=new Map(),vv=[],jj=[];for(const q of ii){let k=mp.get(q);if(k==null){k=mp.size;mp.set(q,k);for(let j=0;j<3;j++)vv.push(p.o[q*3+j]*sc[j]+tr[j])}jj.push(k)}
+   const mi=id+(id<c.meshStart?c.meshStart:0);(out[mi]=out[mi]||[]).push([vo,vv.length/3,io,jj.length]);P.push(Float32Array.from(vv));I.push(Uint32Array.from(jj));vo+=vv.length/3;io+=jj.length}}}}
+const j=a=>Buffer.concat(a.map(x=>Buffer.from(x.buffer,x.byteOffset,x.byteLength)));fs.writeFileSync((process.argv[5]||'z')+'/p.bin',j(P));fs.writeFileSync((process.argv[5]||'z')+'/i.bin',j(I));fs.writeFileSync((process.argv[5]||'z')+'/ix.json',JSON.stringify(out));console.log(Object.keys(out).length,vo,io/3)

@@ -1,0 +1,4 @@
+import fs from 'fs';const S='../../';const src=fs.readFileSync(S+'data.js','utf8')+(fs.readFileSync(S+'data2.js','utf8')+fs.readFileSync(S+'data3.js','utf8'));const {INFO,LINKS}=new Function(src+';return {INFO,LINKS}')();
+const d=JSON.parse(fs.readFileSync(S+'anatomy.json'));const by={};for(const p of d.parts)(by[p.s]=by[p.s]||[]).push(p);
+const mis=Object.keys(by).filter(k=>!INFO[k]&&k!='skin');console.log('no info',mis.length,mis.map(k=>by[k][0].k+':'+k).join(' '));console.log('no mesh',Object.keys(INFO).filter(k=>!by[k]).join(' '));
+for(const k in LINKS)for(const l of LINKS[k])if(!INFO[l]||!INFO[k])console.log('bad link',k,l);for(const k in INFO){const i=INFO[k];if(by[k]&&by[k][0].k!=i.kind)console.log('kind',k,i.kind,by[k][0].k);for(const f of['name','region','where','does','fact'])if(!i[f])console.log('empty',k,f)}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>VisualEyes</title>
+<meta name="description" content="An interactive 3D anatomy atlas with 3,093 parts. Explore the body, pull it apart, or see it drawn on you through your camera.">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<meta name="source" content="https://github.com/cvree/VisualEyes">
+<meta property="og:title" content="VisualEyes: see inside the human body"><meta property="og:description" content="An interactive 3D anatomy atlas with 3,093 parts. Explore the body, pull it apart, or see it drawn on you through your camera."><meta property="og:type" content="website"><meta property="og:url" content="https://cvree.github.io/VisualEyes/"><meta property="og:image" content="https://cvree.github.io/VisualEyes/media/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307282d'/%3E%3Cpath d='M4 16q12-13 24 0q-12 13-24 0z' fill='none' stroke='%23ffdf3d' stroke-width='2.500'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ffdf3d'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="app" class="intro" data-mode="explore">
+ <section id="stage" aria-label="Body view">
+  <canvas id="cam"></canvas><canvas id="gl"></canvas><canvas id="fx"></canvas>
+  <header><b id="brand">VisualEyes</b><span id="live" hidden>Live</span><i></i>
+   <button id="bSource" class="ib me" aria-label="Change what you look at"></button><button id="bVoice" class="ib" aria-pressed="true" aria-label="Voice"></button><button id="bSet" class="ib" aria-label="Settings"></button></header>
+  <div id="views" role="group" aria-label="Layer"></div>
+  <div id="side"><button id="bTwin" class="chip air"></button><button id="bFlip" class="chip">Flip camera</button><div id="labChips" hidden><button id="bUndo" class="chip">Undo</button><button id="bBack" class="chip">Put back</button></div></div>
+  <div id="low"><div id="hud"></div><div id="dock" hidden></div></div>
+  <div id="toast" role="status"></div>
+  <div id="choices"></div>
+ </section>
+ <section id="panel" aria-live="polite"></section>
+ <nav id="tabs" aria-label="Modes"></nav>
+</main>
+<div id="start"><b class="logo">VisualEyes</b><div class="in"><h1>See inside the human body</h1>
+ <p>Every bone, muscle, vessel and organ in 3D. Spin it, open it, or see it on you.</p>
+ <div id="reel" role="group" aria-label="Layers of the body"></div>
+ <button id="sModel" class="big">Explore the body</button>
+ <div class="two"><button id="sCam" class="alt"></button><button id="sPhoto" class="alt"></button></div>
+ <p id="sNote" class="note">Your camera picture stays on this device.</p></div></div>
+<input id="file" type="file" accept="image/*,video/*" hidden>
+<video id="video" playsinline muted hidden></video>
+<dialog id="dlg"></dialog>
+<div id="boot"><p id="bootT">Loading the anatomy model</p><div class="bar"><i id="bootB"></i></div></div>
+<script src="thumbs.js"></script><script src="data.js"></script><script src="data2.js"></script><script src="data3.js"></script><script src="rig.js"></script><script src="gl.js"></script><script src="lab.js"></script><script src="vision.js"></script><script src="app.js"></script>
+</body></html>
